@@ -1,0 +1,56 @@
+<section class="page-header" aria-labelledby="dashboard-title">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1 id="dashboard-title">Dashboard</h1>
+    <p class="page-description">
+      A live connection check for the University Student Management API.
+    </p>
+  </div>
+</section>
+
+<section class="dashboard-grid" aria-label="Dashboard summary">
+  <mat-card
+    class="connection-card"
+    [class.is-unavailable]="apiConnection().state === 'unavailable'"
+  >
+    <mat-card-content>
+      <div class="connection-icon" aria-hidden="true">
+        @if (apiConnection().state === 'loading') {
+          <mat-spinner diameter="24" />
+        } @else if (apiConnection().state === 'connected') {
+          <mat-icon>cloud_done</mat-icon>
+        } @else {
+          <mat-icon>cloud_off</mat-icon>
+        }
+      </div>
+      <div>
+        <p class="card-label">Backend connection</p>
+        <h2>
+          @switch (apiConnection().state) {
+            @case ('connected') {
+              Connected
+            }
+            @case ('unavailable') {
+              Unavailable
+            }
+            @default {
+              Checking connection
+            }
+          }
+        </h2>
+        <p>{{ apiConnection().message }}</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="next-steps-card">
+    <mat-card-content>
+      <p class="card-label">Available backend contract</p>
+      <h2>System status</h2>
+      <p>
+        This dashboard uses the verified <code>GET /api/status</code> endpoint. Student, course, and
+        other management data will be connected only after the API publishes their DTOs and routes.
+      </p>
+    </mat-card-content>
+  </mat-card>
+</section>

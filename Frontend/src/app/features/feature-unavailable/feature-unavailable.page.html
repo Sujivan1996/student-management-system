@@ -1,0 +1,33 @@
+<section class="unavailable-page" aria-labelledby="feature-title">
+  <div class="page-header">
+    <p class="eyebrow">Integration required</p>
+    <h1 id="feature-title">{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="icon-wrap" aria-hidden="true"><mat-icon>api</mat-icon></div>
+      <div>
+        <h2>Backend contract not available</h2>
+        <p>
+          This page is intentionally not populated with sample records. The ASP.NET Core API
+          currently exposes only its system-status route, so this feature cannot safely send or
+          display business data yet.
+        </p>
+
+        <h3>Required API capabilities</h3>
+        <ul>
+          @for (endpoint of page.requiredEndpoints; track endpoint) {
+            <li>{{ endpoint }}</li>
+          }
+        </ul>
+
+        <a mat-flat-button routerLink="/dashboard">
+          <mat-icon>arrow_back</mat-icon>
+          Return to dashboard
+        </a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>

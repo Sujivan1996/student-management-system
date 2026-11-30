@@ -1,0 +1,99 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.register-page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, var(--mat-sys-primary-container), transparent 38%),
+    var(--mat-sys-surface);
+}
+
+.register-card {
+  width: min(100%, 440px);
+  padding: 12px;
+}
+
+mat-card-header {
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 8px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-title-large);
+}
+
+.eyebrow,
+h1,
+.intro,
+.form-error,
+.sign-in-link {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: var(--mat-sys-headline-small);
+}
+
+mat-card-content {
+  padding: 16px;
+}
+
+.intro {
+  margin-bottom: 20px;
+  color: var(--mat-sys-on-surface-variant);
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+mat-form-field,
+button {
+  width: 100%;
+}
+
+button {
+  margin-top: 4px;
+  min-height: 44px;
+}
+
+.form-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font: var(--mat-sys-body-medium);
+}
+
+.sign-in-link {
+  margin-top: 20px;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+}
+
+a {
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+}

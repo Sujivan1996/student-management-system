@@ -1,0 +1,28 @@
+<nav class="sidebar" aria-label="Primary navigation">
+  <p class="section-label">Workspace</p>
+  <mat-nav-list>
+    @for (item of primaryNavigation; track item.route) {
+      <a
+        mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        (click)="navigationSelected.emit()"
+      >
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    }
+  </mat-nav-list>
+
+  <div class="sidebar-footer">
+    <a
+      mat-list-item
+      routerLink="/settings"
+      routerLinkActive="active-link"
+      (click)="navigationSelected.emit()"
+    >
+      <mat-icon matListItemIcon>settings</mat-icon>
+      <span matListItemTitle>Settings</span>
+    </a>
+  </div>
+</nav>

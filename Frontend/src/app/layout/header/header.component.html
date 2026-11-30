@@ -1,0 +1,46 @@
+<header class="app-header">
+  @if (showMenuButton()) {
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Open navigation"
+      (click)="navigationToggle.emit()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
+
+  <a class="brand" routerLink="/dashboard" aria-label="University Student Management System home">
+    <span class="brand-mark" aria-hidden="true">U</span>
+    <span>University SMS</span>
+  </a>
+
+  <span class="header-spacer"></span>
+
+  @if (currentUser(); as user) {
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Notifications unavailable"
+      matTooltip="Notifications are not connected yet"
+    >
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <button mat-button type="button" [matMenuTriggerFor]="profileMenu" class="profile-button">
+      <span class="profile-avatar" aria-hidden="true">{{ user.displayName.charAt(0) }}</span>
+      <span class="profile-copy">
+        <span>{{ user.displayName }}</span>
+        <small>{{ user.roles.join(', ') }}</small>
+      </span>
+      <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item type="button" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
+      </button>
+    </mat-menu>
+  }
+</header>

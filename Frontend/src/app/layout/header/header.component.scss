@@ -1,0 +1,62 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  gap: 8px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font: var(--mat-sys-title-medium);
+  text-decoration: none;
+}
+
+.brand-mark,
+.profile-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-title-medium);
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.profile-button {
+  height: auto;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.profile-copy {
+  display: grid;
+  margin-inline: 4px;
+  line-height: 1.2;
+}
+
+.profile-copy small {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-small);
+}
+
+@media (width <= 600px) {
+  .app-header {
+    padding-inline: 12px;
+  }
+
+  .profile-copy,
+  .profile-button > mat-icon {
+    display: none;
+  }
+}

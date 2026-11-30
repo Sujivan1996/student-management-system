@@ -1,0 +1,21 @@
+.layout-shell {
+  min-height: 100dvh;
+  background: var(--mat-sys-surface);
+}
+
+.navigation-drawer {
+  width: 272px;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+.page-content {
+  min-height: calc(100dvh - 64px);
+  padding: 32px;
+  background: var(--mat-sys-surface-container-lowest);
+}
+
+@media (width <= 600px) {
+  .page-content {
+    padding: 20px 16px;
+  }
+}
